@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SambaWave — 반품교환 매뉴얼</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.8;
+    }
+
+    .hero {
+      position: relative;
+      padding: 80px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(255, 140, 0, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
+    }
+    .hero-badge {
+      position: relative;
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #FF8C00;
+      background: rgba(255, 140, 0, 0.1);
+      border: 1px solid rgba(255, 140, 0, 0.25);
+      border-radius: 20px;
+      padding: 6px 18px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      position: relative;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #FF8C00, #FFB84D);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      position: relative;
+      font-size: 16px;
+      color: #888;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+    .breadcrumb a {
+      color: #FF8C00;
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FF8C00;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .manual-section {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .manual-section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .manual-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ddd;
+      margin: 20px 0 10px;
+    }
+    .manual-section p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+    .manual-section ul, .manual-section ol {
+      font-size: 14px;
+      color: #aaa;
+      margin: 8px 0 16px 20px;
+    }
+    .manual-section li {
+      margin-bottom: 6px;
+    }
+
+    .step-list {
+      counter-reset: step;
+      list-style: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 16px;
+    }
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 26px;
+      height: 26px;
+      background: rgba(255, 140, 0, 0.15);
+      color: #FF8C00;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screenshot-placeholder {
+      background: #1a1a1a;
+      border: 1px dashed #333;
+      border-radius: 8px;
+      padding: 40px 20px;
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      margin: 16px 0;
+    }
+
+    .tip-box {
+      background: rgba(255, 140, 0, 0.05);
+      border-left: 3px solid #FF8C00;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 13px;
+      color: #ccc;
+    }
+    .tip-box strong {
+      color: #FF8C00;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .note-box {
+      background: rgba(59, 130, 246, 0.05);
+      border-left: 3px solid #3b82f6;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 13px;
+      color: #ccc;
+    }
+    .note-box strong {
+      color: #3b82f6;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warning-box {
+      background: rgba(248, 113, 113, 0.05);
+      border-left: 3px solid #f87171;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 13px;
+      color: #ccc;
+    }
+    .warning-box strong {
+      color: #f87171;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .status-flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .status-step {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #ccc;
+      text-align: center;
+    }
+    .status-step.active {
+      border-color: #FF8C00;
+      color: #FF8C00;
+    }
+    .status-arrow {
+      color: #444;
+      font-size: 16px;
+    }
+    .status-branch {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 32px;
+      font-size: 14px;
+      color: #FF8C00;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: #444;
+      font-size: 13px;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    code {
+      background: #1e1e1e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #FF8C00;
+    }
+  </style>
+</head>
+<body>
+
+<a href="../index.html" style="
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(14, 14, 20, 0.8);
+  border: 1px solid rgba(26, 26, 36, 0.9);
+  color: #e4e4ec;
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+">
+  <- 홈으로
+</a>
+
+<div class="hero">
+  <div class="hero-badge">사용자 매뉴얼</div>
+  <h1><em>반품교환</em> 매뉴얼</h1>
+  <p class="hero-sub">반품 및 교환 요청을 관리하고 처리하는 방법</p>
+</div>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="index.html">SambaWave Docs</a> &gt; 반품교환 매뉴얼
+  </div>
+
+  <!-- 섹션 1: 반품교환 목록 -->
+  <div class="manual-section">
+    <h2>1. 반품교환 목록</h2>
+    <p>마켓에서 접수된 반품/교환 요청을 목록으로 확인합니다.</p>
+
+    <h3>테이블 컬럼 설명</h3>
+    <ul>
+      <li><strong>요청일</strong> — 고객이 반품/교환을 요청한 날짜</li>
+      <li><strong>주문번호</strong> — 원래 주문의 고유번호</li>
+      <li><strong>마켓</strong> — 주문이 발생한 판매 마켓</li>
+      <li><strong>상품명</strong> — 반품/교환 대상 상품명</li>
+      <li><strong>옵션</strong> — 선택된 옵션 정보</li>
+      <li><strong>유형</strong> — 반품 또는 교환 구분</li>
+      <li><strong>사유</strong> — 고객이 선택한 반품/교환 사유</li>
+      <li><strong>상태</strong> — 현재 처리 상태 (요청/승인/수거중/완료/거절)</li>
+      <li><strong>처리일</strong> — 처리가 완료된 날짜</li>
+    </ul>
+
+    <div style="background:#111;border:1px solid #2D2D2D;border-radius:8px;overflow:hidden;margin:16px 0">
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead>
+          <tr style="background:#0D1117;border-bottom:1px solid #1C2333">
+            <th style="padding:8px;color:#888;text-align:center">요청일</th>
+            <th style="padding:8px;color:#888;text-align:center">주문번호</th>
+            <th style="padding:8px;color:#888;text-align:center">마켓</th>
+            <th style="padding:8px;color:#888;text-align:left">상품명</th>
+            <th style="padding:8px;color:#888;text-align:center">유형</th>
+            <th style="padding:8px;color:#888;text-align:left">사유</th>
+            <th style="padding:8px;color:#888;text-align:center">상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #1C2333">
+            <td style="padding:8px;text-align:center;color:#aaa;font-size:11px">03-25</td>
+            <td style="padding:8px;text-align:center;color:#4C9AFF;font-size:11px">2026032400015</td>
+            <td style="padding:8px;text-align:center;color:#ccc">스마트스토어</td>
+            <td style="padding:8px;color:#ccc">나이키 에어맥스 97</td>
+            <td style="padding:8px;text-align:center"><span style="padding:2px 8px;background:rgba(248,113,113,0.15);border-radius:12px;color:#f87171;font-size:11px">반품</span></td>
+            <td style="padding:8px;color:#aaa">단순 변심</td>
+            <td style="padding:8px;text-align:center"><span style="padding:2px 8px;background:rgba(255,140,0,0.15);border-radius:12px;color:#FF8C00;font-size:11px">요청</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid #1C2333">
+            <td style="padding:8px;text-align:center;color:#aaa;font-size:11px">03-24</td>
+            <td style="padding:8px;text-align:center;color:#4C9AFF;font-size:11px">2026032200008</td>
+            <td style="padding:8px;text-align:center;color:#ccc">쿠팡</td>
+            <td style="padding:8px;color:#ccc">아디다스 스탠스미스</td>
+            <td style="padding:8px;text-align:center"><span style="padding:2px 8px;background:rgba(76,154,255,0.15);border-radius:12px;color:#4C9AFF;font-size:11px">교환</span></td>
+            <td style="padding:8px;color:#aaa">사이즈 불일치</td>
+            <td style="padding:8px;text-align:center"><span style="padding:2px 8px;background:rgba(255,211,61,0.15);border-radius:12px;color:#FFD93D;font-size:11px">수거중</span></td>
+          </tr>
+          <tr>
+            <td style="padding:8px;text-align:center;color:#aaa;font-size:11px">03-22</td>
+            <td style="padding:8px;text-align:center;color:#4C9AFF;font-size:11px">2026032000003</td>
+            <td style="padding:8px;text-align:center;color:#ccc">11번가</td>
+            <td style="padding:8px;color:#ccc">뉴발란스 993 그레이</td>
+            <td style="padding:8px;text-align:center"><span style="padding:2px 8px;background:rgba(248,113,113,0.15);border-radius:12px;color:#f87171;font-size:11px">반품</span></td>
+            <td style="padding:8px;color:#aaa">상품 불량</td>
+            <td style="padding:8px;text-align:center"><span style="padding:2px 8px;background:rgba(81,207,102,0.15);border-radius:12px;color:#51CF66;font-size:11px">완료</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션 2: 기간/마켓 필터 -->
+  <div class="manual-section">
+    <h2>2. 기간/마켓 필터</h2>
+    <p>반품교환 목록을 조건별로 필터링합니다.</p>
+
+    <h3>필터 옵션</h3>
+    <ul>
+      <li><strong>기간 필터</strong> — 요청일 기준으로 조회 기간을 설정합니다.
+        <ul>
+          <li>오늘 / 1주 / 1개월 / 3개월 / 직접입력</li>
+        </ul>
+      </li>
+      <li><strong>마켓 필터</strong> — 특정 마켓의 반품/교환만 표시합니다.</li>
+      <li><strong>유형 필터</strong> — 반품만 보기, 교환만 보기를 선택합니다.</li>
+      <li><strong>상태 필터</strong> — 요청/승인/수거중/완료/거절 상태별로 필터링합니다.</li>
+    </ul>
+
+    <div style="background:#111;border:1px solid #2D2D2D;border-radius:8px;padding:10px 12px;margin:16px 0">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span style="padding:4px 10px;background:#8B1A1A;border:1px solid #C0392B;border-radius:5px;font-size:11px;color:#fff">1개월</span>
+        <span style="padding:4px 10px;background:rgba(50,50,50,0.8);border:1px solid #3D3D3D;border-radius:5px;font-size:11px;color:#C5C5C5">3개월</span>
+        <span style="padding:4px 10px;background:rgba(50,50,50,0.8);border:1px solid #3D3D3D;border-radius:5px;font-size:11px;color:#C5C5C5">직접입력</span>
+        <span style="color:#333;margin:0 4px">|</span>
+        <div style="padding:4px 10px;background:#0D1117;border:1px solid #2A3040;border-radius:5px;font-size:11px;color:#ccc;display:flex;align-items:center;gap:4px">전체마켓 <span style="color:#555;font-size:10px">&#9660;</span></div>
+        <span style="padding:4px 10px;background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.3);border-radius:5px;font-size:11px;color:#f87171">반품</span>
+        <span style="padding:4px 10px;background:rgba(76,154,255,0.15);border:1px solid rgba(76,154,255,0.3);border-radius:5px;font-size:11px;color:#4C9AFF">교환</span>
+        <span style="color:#333;margin:0 4px">|</span>
+        <span style="padding:4px 10px;background:rgba(255,140,0,0.15);border:1px solid rgba(255,140,0,0.3);border-radius:5px;font-size:11px;color:#FF8C00">요청</span>
+        <span style="padding:4px 10px;background:rgba(50,50,50,0.8);border:1px solid #3D3D3D;border-radius:5px;font-size:11px;color:#C5C5C5">전체상태</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>TIP</strong>
+      반품/교환 처리 기한을 놓치지 않으려면 "요청" 상태를 기본 필터로 설정하여 미처리 건을 우선 확인하세요.
+    </div>
+  </div>
+
+  <!-- 섹션 3: 반품 상태 관리 -->
+  <div class="manual-section">
+    <h2>3. 반품 상태 관리</h2>
+    <p>반품/교환 요청을 단계별로 처리합니다.</p>
+
+    <h3>처리 흐름</h3>
+    <div class="status-flow">
+      <div class="status-step active">요청</div>
+      <div class="status-arrow">&rarr;</div>
+      <div class="status-step">승인</div>
+      <div class="status-arrow">&rarr;</div>
+      <div class="status-step">수거중</div>
+      <div class="status-arrow">&rarr;</div>
+      <div class="status-branch">
+        <div class="status-step">완료 (환불/교환발송)</div>
+        <div class="status-step" style="border-color: #f87171; color: #f87171;">거절</div>
+      </div>
+    </div>
+
+    <h3>반품 승인</h3>
+    <ol class="step-list">
+      <li>"요청" 상태의 반품 건을 확인합니다.</li>
+      <li>반품 사유와 상품 상태를 검토합니다.</li>
+      <li><strong>승인</strong> 버튼을 클릭합니다.</li>
+      <li>수거 방법(택배 회수/직접 반송)을 선택합니다.</li>
+      <li>승인이 완료되면 상태가 "수거중"으로 변경됩니다.</li>
+    </ol>
+
+    <h3>반품 완료</h3>
+    <ol class="step-list">
+      <li>반품 상품이 도착했는지 확인합니다.</li>
+      <li>상품 상태를 검수합니다.</li>
+      <li><strong>완료</strong> 버튼을 클릭합니다.</li>
+      <li>환불 처리가 자동으로 진행됩니다.</li>
+    </ol>
+
+    <h3>반품 거절</h3>
+    <ol class="step-list">
+      <li>거절 사유가 명확한 경우 <strong>거절</strong> 버튼을 클릭합니다.</li>
+      <li>거절 사유를 입력합니다. (예: "사용 흔적이 있어 반품 불가")</li>
+      <li>고객에게 거절 사유가 자동으로 통보됩니다.</li>
+    </ol>
+
+    <div class="warning-box">
+      <strong>주의</strong>
+      반품 거절 시 마켓 정책에 따라 패널티가 발생할 수 있습니다. 거절 전 마켓별 반품 규정을 반드시 확인하세요.
+    </div>
+  </div>
+
+  <!-- 섹션 4: 로그 확인 -->
+  <div class="manual-section">
+    <h2>4. 로그 확인</h2>
+    <p>반품/교환 처리 이력을 확인합니다.</p>
+
+    <h3>로그 확인 방법</h3>
+    <ul>
+      <li>반품/교환 건을 클릭하면 상세 이력 모달이 표시됩니다.</li>
+      <li>각 단계별 처리일시, 처리자, 메모를 확인할 수 있습니다.</li>
+      <li>고객과의 커뮤니케이션 이력도 함께 표시됩니다.</li>
+    </ul>
+
+    <div style="background:#111;border:1px solid #2D2D2D;border-radius:8px;padding:1.25rem;margin:16px 0;max-width:420px">
+      <div style="font-size:14px;font-weight:600;color:#E5E5E5;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #2D2D2D">처리 이력</div>
+      <!-- 타임라인 -->
+      <div style="padding-left:16px;border-left:2px solid #2D2D2D">
+        <div style="position:relative;padding-bottom:14px">
+          <div style="position:absolute;left:-21px;top:2px;width:10px;height:10px;background:#FF8C00;border-radius:50%"></div>
+          <div style="font-size:12px;color:#FF8C00;font-weight:500">반품 요청</div>
+          <div style="font-size:10px;color:#666">2026-03-25 14:32 | 고객</div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px">사유: 단순 변심</div>
+        </div>
+        <div style="position:relative;padding-bottom:14px">
+          <div style="position:absolute;left:-21px;top:2px;width:10px;height:10px;background:#4C9AFF;border-radius:50%"></div>
+          <div style="font-size:12px;color:#4C9AFF;font-weight:500">승인</div>
+          <div style="font-size:10px;color:#666">2026-03-25 15:10 | 관리자</div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px">메모: 택배 회수 접수 완료</div>
+        </div>
+        <div style="position:relative">
+          <div style="position:absolute;left:-21px;top:2px;width:10px;height:10px;background:#555;border:2px solid #333;border-radius:50%"></div>
+          <div style="font-size:12px;color:#888;font-weight:500">수거중</div>
+          <div style="font-size:10px;color:#666">택배사 수거 대기</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>통계 확인</h3>
+    <p>반품/교환 현황을 통계로 확인할 수 있습니다.</p>
+    <ul>
+      <li>기간별 반품률</li>
+      <li>마켓별 반품 건수</li>
+      <li>사유별 반품 분포</li>
+    </ul>
+
+    <div class="note-box">
+      <strong>참고</strong>
+      반품률이 높은 상품은 소싱 중단을 고려하세요. 반품률이 일정 수준을 넘으면 마켓에서 판매 제한을 받을 수 있습니다.
+    </div>
+  </div>
+
+  <a href="index.html" class="back-link">&larr; 문서 목록으로</a>
+</div>
+
+<footer>
+  SambaWave &mdash; 반품교환 매뉴얼 &mdash; 2026.03.25
+</footer>
+
+</body>
+</html>

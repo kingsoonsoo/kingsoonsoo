@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReSell MVP - KREAM / POIZON</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kream: '#ff4747',
+            poizon: '#00c4b4',
+            soldout: '#5b5ff6',
+            dark: { 900: '#0f1117', 800: '#1a1d27', 700: '#242834', 600: '#2e3240', 500: '#3a3f50' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Noto Sans KR', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0f1117; color: #e0e0e0; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+  </style>
+</head>
+<body>
+  <div class="max-w-[1100px] mx-auto px-4 pt-14 pb-10">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-xl font-bold flex items-center gap-2">
+          <span class="w-1.5 h-6 bg-poizon rounded-full"></span>
+          KREAM / POIZON 현재가 비교 (MVP)
+        </h1>
+        <p class="text-sm text-gray-500 mt-1">품번을 입력하면 데모 데이터로 현재가를 표시합니다.</p>
+      </div>
+      <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">← 프로필 홈</a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+      <section class="lg:col-span-2 bg-dark-800 rounded-2xl p-6 border border-dark-600">
+        <div class="relative mb-4">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="품번 입력 (예: DD1391-100)"
+            class="w-full bg-dark-700 border border-dark-500 rounded-xl pl-12 pr-4 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-poizon">
+        </div>
+        <div class="flex items-center gap-3 mb-2">
+          <button id="searchBtn" class="flex items-center gap-2 bg-dark-700 border border-dark-500 hover:bg-dark-600 px-5 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            조회
+          </button>
+          <div class="text-xs text-gray-500">Enter로도 조회됩니다.</div>
+        </div>
+
+        <div id="loading" class="hidden py-10 text-center">
+          <div class="inline-block w-10 h-10 border-4 border-dark-600 border-t-poizon rounded-full animate-spin"></div>
+          <p class="text-gray-500 mt-4 text-sm">조회 중...</p>
+        </div>
+
+        <div id="emptyState" class="hidden py-16 text-center">
+          <div class="text-6xl mb-3">👟</div>
+          <h2 class="text-lg font-bold mb-2 text-gray-300">품번을 검색해보세요</h2>
+          <p id="emptyText" class="text-gray-500 text-sm">크림, 포이즌의 현재가를 비교합니다</p>
+          <div class="flex flex-wrap gap-2 justify-center mt-6">
+            <button class="sample-btn px-4 py-2 bg-dark-800 rounded-xl text-sm text-gray-400 hover:bg-dark-700 hover:text-white transition-colors border border-dark-600">DD1391-100</button>
+            <button class="sample-btn px-4 py-2 bg-dark-800 rounded-xl text-sm text-gray-400 hover:bg-dark-700 hover:text-white transition-colors border border-dark-600">IF0642</button>
+            <button class="sample-btn px-4 py-2 bg-dark-800 rounded-xl text-sm text-gray-400 hover:bg-dark-700 hover:text-white transition-colors border border-dark-600">DZ5485-612</button>
+          </div>
+        </div>
+
+        <div id="results" class="hidden mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article id="kreamCard" class="bg-dark-800 rounded-2xl border border-dark-600 overflow-hidden">
+            <div class="p-5 border-b border-dark-600 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-dark-700 flex items-center justify-center">
+                <span class="text-kream font-bold text-sm">K</span>
+              </span>
+              <div>
+                <span class="font-bold">KREAM</span>
+                <span class="text-gray-500 text-sm ml-1">크림</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-16 h-16 rounded-xl bg-white/5 overflow-hidden flex items-center justify-center flex-shrink-0">
+                  <img id="kreamImg" src="" alt="" class="w-full h-full object-contain">
+                </div>
+                <div class="min-w-0">
+                  <p id="kreamCode" class="text-gray-500 text-xs mb-1"></p>
+                  <p id="kreamName" class="font-medium text-sm mb-1.5 truncate"></p>
+                  <p id="kreamTrades30" class="text-xs text-gray-400"></p>
+                </div>
+              </div>
+              <div class="bg-dark-700 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-kream"></span>
+                    <span class="font-bold text-sm">현재가</span>
+                  </span>
+                  <span id="kreamChange" class="text-sm"></span>
+                </div>
+                <p id="kreamNow" class="text-lg font-black text-kream">-</p>
+              </div>
+            </div>
+          </article>
+
+          <article id="poizonCard" class="bg-dark-800 rounded-2xl border border-dark-600 overflow-hidden">
+            <div class="p-5 border-b border-dark-600 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-poizon/20 flex items-center justify-center">
+                <span class="text-poizon font-bold text-sm">P</span>
+              </span>
+              <div>
+                <span class="font-bold">POIZON</span>
+                <span class="text-gray-500 text-sm ml-1">포이즌</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-16 h-16 rounded-xl bg-white/5 overflow-hidden flex items-center justify-center flex-shrink-0">
+                  <img id="poizonImg" src="" alt="" class="w-full h-full object-contain">
+                </div>
+                <div class="min-w-0">
+                  <p id="poizonCode" class="text-gray-500 text-xs mb-1"></p>
+                  <p id="poizonName" class="font-medium text-sm mb-1.5 truncate"></p>
+                  <p id="poizonTrades30" class="text-xs text-gray-400"></p>
+                </div>
+              </div>
+              <div class="bg-dark-700 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-poizon"></span>
+                    <span class="font-bold text-sm">현재가</span>
+                  </span>
+                  <span id="poizonChange" class="text-sm"></span>
+                </div>
+                <p id="poizonNow" class="text-lg font-black text-poizon">-</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="bg-dark-800 rounded-2xl p-5 border border-dark-600">
+        <div class="flex items-center gap-2 mb-3">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="font-bold text-sm">최근 검색</span>
+        </div>
+        <div id="recentList" class="space-y-2"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // ===== SAMPLE DATA =====
+    const PRODUCTS = {
+      'DD1391-100': {
+        code: 'DD1391-100',
+        name: '나이키 덩크 로우 레트로 화이트 블랙',
+        image: 'https://via.placeholder.com/200x200/f5f5f5/333?text=Dunk+Low',
+        sizes: [220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290],
+        kream: {
+          trades30: 1823, change: -40.0, prices: { 220:135000,225:128000,230:125000,235:119000,240:115000,245:112000,250:109000,255:108000,260:105000,265:109000,270:112000,275:118000,280:122000,285:129000,290:135000 },
+          now: 90000
+        },
+        poizon: {
+          trades30China: '400+', trades30Local: 76, change: -17.7, prices: { 220:128000,225:118000,230:118000,235:112000,240:108000,245:105000,250:102000,255:101000,260:99000,265:103000,270:106000,275:112000,280:116000,285:122000,290:128000 },
+          now: 102000
+        }
+      },
+      'IF0642': {
+        code: 'IF0642',
+        name: '아디다스 삼바 데콘 클라우드 화이트',
+        image: 'https://via.placeholder.com/200x200/f5f5f5/333?text=Samba',
+        sizes: [220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280],
+        kream: { trades30: 182, change: -40.0, now: 90000 },
+        poizon: { trades30China: '400+', trades30Local: 76, change: -17.7, now: 102000 }
+      },
+      'DZ5485-612': {
+        code: 'DZ5485-612',
+        name: '나이키 덩크 로우 발렌타인데이',
+        image: 'https://via.placeholder.com/200x200/f5f5f5/333?text=Dunk+VDay',
+        sizes: [230, 235, 240, 245, 250, 255, 260, 265, 270],
+        kream: { trades30: 325, change: +5.2, now: 165000 },
+        poizon: { trades30China: '200+', trades30Local: 42, change: +3.8, now: 155000 }
+      },
+      'FQ1759-100': {
+        code: 'FQ1759-100',
+        name: '나이키 에어포스 1 \'07 로우 화이트',
+        image: 'https://via.placeholder.com/200x200/f5f5f5/333?text=AF1',
+        sizes: [240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300],
+        kream: { trades30: 3210, change: -2.1, now: 92000 },
+        poizon: { trades30China: '1500+', trades30Local: 320, change: -1.5, now: 86000 }
+      }
+    };
+
+    const fmtShort = (n) => n ? n.toLocaleString() + '원' : '-';
+    const changeHTML = (val) => {
+      if (val > 0) return `<span class="text-green-400 text-sm">▲ +${val}%</span>`;
+      if (val < 0) return `<span class="text-red-400 text-sm">▼ ${val}%</span>`;
+      return `<span class="text-gray-500 text-sm">- 0%</span>`;
+    };
+
+    const elSearchInput = document.getElementById('searchInput');
+    const elSearchBtn = document.getElementById('searchBtn');
+    const elLoading = document.getElementById('loading');
+    const elResults = document.getElementById('results');
+    const elEmptyState = document.getElementById('emptyState');
+    const elEmptyText = document.getElementById('emptyText');
+    const elRecentList = document.getElementById('recentList');
+
+    const WATCH_KEY = 'resellRecentV1';
+    let recentSearches = JSON.parse(localStorage.getItem(WATCH_KEY) || '[]');
+
+    const el = {
+      kreamCode: document.getElementById('kreamCode'),
+      kreamName: document.getElementById('kreamName'),
+      kreamImg: document.getElementById('kreamImg'),
+      kreamTrades30: document.getElementById('kreamTrades30'),
+      kreamChange: document.getElementById('kreamChange'),
+      kreamNow: document.getElementById('kreamNow'),
+
+      poizonCode: document.getElementById('poizonCode'),
+      poizonName: document.getElementById('poizonName'),
+      poizonImg: document.getElementById('poizonImg'),
+      poizonTrades30: document.getElementById('poizonTrades30'),
+      poizonChange: document.getElementById('poizonChange'),
+      poizonNow: document.getElementById('poizonNow')
+    };
+
+    function renderRecent() {
+      elRecentList.innerHTML = recentSearches.map(code => {
+        const p = PRODUCTS[code];
+        return `
+          <button class="recent-btn w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-dark-700 transition-colors text-left border border-dark-600 bg-dark-700/30">
+            <div class="w-10 h-10 rounded bg-white/5 flex items-center justify-center text-gray-500 flex-shrink-0">
+              ${p ? (code[0] || '') : '—'}
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold">${code}</p>
+              <p class="text-[11px] text-gray-500 truncate max-w-[180px]">${p ? p.name : ''}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      elRecentList.querySelectorAll('.recent-btn').forEach((btn, idx) => {
+        btn.addEventListener('click', () => doSearch(recentSearches[idx]));
+      });
+    }
+
+    function doSearch(codeRaw) {
+      const code = String(codeRaw || '').trim().toUpperCase();
+      if (!code) return;
+
+      elSearchInput.value = code;
+      elEmptyState.classList.add('hidden');
+      elResults.classList.add('hidden');
+      elLoading.classList.remove('hidden');
+
+      recentSearches = [code, ...recentSearches.filter(c => c !== code)].slice(0, 8);
+      localStorage.setItem(WATCH_KEY, JSON.stringify(recentSearches));
+      renderRecent();
+
+      setTimeout(() => {
+        elLoading.classList.add('hidden');
+
+        const p = PRODUCTS[code];
+        if (!p) {
+          elEmptyText.textContent = `"${code}" 검색 결과 없음`;
+          elEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        renderProduct(p);
+        elResults.classList.remove('hidden');
+      }, 450);
+    }
+
+    function renderProduct(p) {
+      // KREAM
+      el.kreamCode.textContent = p.code;
+      el.kreamName.textContent = p.name;
+      el.kreamImg.src = p.image;
+      el.kreamTrades30.textContent = `30일 거래량: ${p.kream.trades30.toLocaleString()}건`;
+      el.kreamChange.innerHTML = changeHTML(p.kream.change);
+      el.kreamNow.textContent = fmtShort(p.kream.now);
+
+      // POIZON
+      el.poizonCode.textContent = p.code;
+      el.poizonName.textContent = p.name;
+      el.poizonImg.src = p.image;
+      el.poizonTrades30.textContent = `중국 30일 판매량: ${p.poizon.trades30China} / 현지 판매자: ${p.poizon.trades30Local}`;
+      el.poizonChange.innerHTML = changeHTML(p.poizon.change);
+      el.poizonNow.textContent = fmtShort(p.poizon.now);
+    }
+
+    elSearchBtn.addEventListener('click', () => doSearch(elSearchInput.value));
+    elSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doSearch(elSearchInput.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sample-btn');
+      if (btn) doSearch(btn.textContent.trim());
+    });
+
+    elEmptyState.classList.remove('hidden');
+    renderRecent();
+  </script>
+</body>
+</html>
+

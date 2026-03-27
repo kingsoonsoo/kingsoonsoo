@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find 'C:/Users/ZANO/Desktop/소싱 오토/' -name *.html -o -name *.htm -o -name *.css -o -name *.js)"
+    ]
+  }
+}
